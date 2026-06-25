@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InkPlanes — Multiplayer Battleship Reimagined</title>
+    <meta name="description" content="InkPlanes is a modern, multiplayer variation of the classic paper battleship game. Place plane-shaped targets on a 10x10 grid and battle 2-4 players in real-time.">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="InkPlanes — Multiplayer Battleship Reimagined">
+    <meta property="og:description" content="A modern, multiplayer variation of the classic paper battleship game. Drag-and-drop planes, shoot in real-time, and top the global leaderboards.">
+    <meta property="og:image" content="icon.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="InkPlanes — Multiplayer Battleship Reimagined">
+    <meta property="twitter:description" content="A modern, multiplayer variation of the classic paper battleship game. Drag-and-drop planes, shoot in real-time, and top the global leaderboards.">
+    <meta property="twitter:image" content="icon.png">
+
+    <link rel="icon" type="image/png" href="icon.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Grid Paper Background Overlay -->
+    <div class="grid-overlay"></div>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo-area">
+                <img src="icon.png" alt="InkPlanes Logo" class="logo-img" id="logoImg">
+                <span class="logo-text font-handwritten">InkPlanes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#how-to-play" class="nav-link">How to Play</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#play-test" class="nav-link btn-secondary">Play Test</a>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+                    <!-- Light Mode Icon (Sun) -->
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <!-- Dark Mode Icon (Moon) -->
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge font-handwritten">Paper-and-Ink Multiplayer</div>
+                    <h1 class="hero-title">Battleship Reimagined. Now Live.</h1>
+                    <p class="hero-description">
+                        Step onto a 10x10 grid, draw your planes, and coordinate attacks in real-time. InkPlanes translates the nostalgia of penciled notebook battles into an intense, low-latency 2-4 player competitive showdown.
+                    </p>
+                    
+                    <div class="download-badges">
+                        <a href="#" class="download-btn app-store" id="ios-download">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.13.67-2.85 1.49-.62.71-1.16 1.85-1.01 2.96 1.07.08 2.21-.58 2.87-1.39z"/>
+                            </svg>
+                            <div class="btn-text">
+                                <span class="btn-subtext">Download on the</span>
+                                <span class="btn-maintext">App Store</span>
+                            </div>
+                        </a>
+                        <a href="#" class="download-btn play-store" id="android-download">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 5.27v13.46c0 .82.68 1.49 1.5 1.49.27 0 .54-.07.78-.22l12.76-7.39c.56-.33.9-.94.9-1.61s-.34-1.28-.9-1.61L5.28 4c-.24-.15-.51-.22-.78-.22-.82 0-1.5.67-1.5 1.49z"/>
+                            </svg>
+                            <div class="btn-text">
+                                <span class="btn-subtext">GET IT ON</span>
+                                <span class="btn-maintext">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mini-Game Panel (Right Column) -->
+                <div class="hero-game-panel" id="play-test">
+                    <div class="game-card">
+                        <div class="game-header">
+                            <div class="game-header-info">
+                                <h3 class="font-handwritten text-accent">Interactive Demo</h3>
+                                <p class="game-subtitle">Radar Sweep: Find the hidden plane's head! You have <span id="shots-left">3</span> shots left.</p>
+                            </div>
+                            <button class="btn-reset font-handwritten" id="btn-restart">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l6.73-5.2"/></svg>
+                                Reset
+                            </button>
+                        </div>
+
+                        <!-- Grid -->
+                        <div class="game-grid-container">
+                            <div class="grid-labels-x">
+                                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                            </div>
+                            <div class="grid-row-container">
+                                <div class="grid-labels-y">
+                                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                                </div>
+                                <div class="game-grid" id="interactive-grid">
+                                    <!-- Grid Cells will be generated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="game-status-bar">
+                            <span class="status-indicator"></span>
+                            <span id="game-feedback" class="font-handwritten">Click a coordinate on the grid to fire...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Play Section -->
+        <section class="how-to-play" id="how-to-play">
+            <div class="container">
+                <div class="section-header">
+                    <div class="badge font-handwritten">How to Play</div>
+                    <h2>The Rules of Paper Warfare</h2>
+                    <p class="section-subtitle">InkPlanes transforms standard Battleship rules by introducing custom planes with specialized vulnerable points.</p>
+                </div>
+
+                <div class="rules-grid">
+                    <!-- Rule Card 1: Plane Geometry -->
+                    <div class="rule-card">
+                        <h3 class="font-handwritten text-accent">1. Plane Geometry</h3>
+                        <p>Unlike standard linear ships, each player places exactly <strong>2 planes</strong>. Each plane occupies <strong>8 cells</strong> in a specific cross shape:</p>
+                        
+                        <!-- Mini SVG Visualizer of Plane Geometry -->
+                        <div class="plane-visualization">
+                            <svg viewBox="0 0 200 200" class="plane-svg">
+                                <!-- Grid Lines -->
+                                <line x1="40" y1="0" x2="40" y2="200" stroke="var(--grid-color)" stroke-width="1" />
+                                <line x1="80" y1="0" x2="80" y2="200" stroke="var(--grid-color)" stroke-width="1" />
+                                <line x1="120" y1="0" x2="120" y2="200" stroke="var(--grid-color)" stroke-width="1" />
+                                <line x1="160" y1="0" x2="160" y2="200" stroke="var(--grid-color)" stroke-width="1" />
+                                <line x1="0" y1="40" x2="200" y2="40" stroke="var(--grid-color)" stroke-width="1" />
+                                <line x1="0" y1="80" x2="200" y2="80" stroke="var(--grid-color)" stroke-width="1" />
+                                <line x1="0" y1="120" x2="200" y2="120" stroke="var(--grid-color)" stroke-width="1" />
+                                <line x1="0" y1="160" x2="200" y2="160" stroke="var(--grid-color)" stroke-width="1" />
+
+                                <!-- Plane cells -->
+                                <!-- Head (Row 1, Col 3) -->
+                                <rect x="81" y="1" width="38" height="38" fill="var(--color-head-bg)" rx="4" />
+                                <circle cx="100" cy="20" r="8" fill="var(--color-red-ink)" />
+                                <text x="100" y="25" font-size="10" font-family="Plus Jakarta Sans" font-weight="bold" fill="white" text-anchor="middle">H</text>
+
+                                <!-- Fuselage (Row 2, Col 3) -->
+                                <rect x="81" y="41" width="38" height="38" fill="var(--color-body-bg)" rx="4" />
+                                <path d="M 85,60 L 115,60 M 100,45 L 100,75" stroke="var(--color-blue-ink)" stroke-width="2" stroke-linecap="round"/>
+
+                                <!-- Wings (Row 2, Col 2,3,4) -->
+                                <rect x="41" y="41" width="38" height="38" fill="var(--color-body-bg)" rx="4" />
+                                <path d="M 45,60 L 75,60 M 60,45 L 60,75" stroke="var(--color-blue-ink)" stroke-width="2" stroke-linecap="round"/>
+                                
+                                <rect x="121" y="41" width="38" height="38" fill="var(--color-body-bg)" rx="4" />
+                                <path d="M 125,60 L 155,60 M 140,45 L 140,75" stroke="var(--color-blue-ink)" stroke-width="2" stroke-linecap="round"/>
+
+                                <!-- Tail Connection (Row 3, Col 3) -->
+                                <rect x="81" y="81" width="38" height="38" fill="var(--color-body-bg)" rx="4" />
+                                <path d="M 85,100 L 115,100 M 100,85 L 100,115" stroke="var(--color-blue-ink)" stroke-width="2" stroke-linecap="round"/>
+
+                                <!-- Tail Wings (Row 4, Col 2, 3, 4) -->
+                                <rect x="41" y="121" width="38" height="38" fill="var(--color-body-bg)" rx="4" />
+                                <path d="M 45,140 L 75,140 M 60,125 L 60,155" stroke="var(--color-blue-ink)" stroke-width="2" stroke-linecap="round"/>
+
+                                <!-- Tail (Row 4, Col 3) -->
+                                <rect x="81" y="121" width="38" height="38" fill="var(--color-body-bg)" rx="4" />
+                                <path d="M 85,140 L 115,140 M 100,125 L 100,155" stroke="var(--color-blue-ink)" stroke-width="2" stroke-linecap="round"/>
+
+                                <rect x="121" y="121" width="38" height="38" fill="var(--color-body-bg)" rx="4" />
+                                <path d="M 125,140 L 155,140 M 140,125 L 140,155" stroke="var(--color-blue-ink)" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <div class="legend">
+                                <span class="legend-item"><span class="dot dot-red"></span> Head (H) - 1 Cell (Fatal Point)</span>
+                                <span class="legend-item"><span class="dot dot-blue"></span> Body - 7 Cells</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rule Card 2: Damage Rules -->
+                    <div class="rule-card">
+                        <h3 class="font-handwritten text-accent">2. Hit Detection & Damage</h3>
+                        <ul class="rule-list">
+                            <li>
+                                <strong>Miss:</strong> 
+                                If the coordinate contains no plane parts, it displays as an empty shot dot.
+                            </li>
+                            <li>
+                                <strong>Body Hit:</strong> 
+                                Hitting any of the 7 body cells marks that specific cell but keeps the rest of the plane hidden.
+                            </li>
+                            <li>
+                                <strong>Fatal Hit:</strong> 
+                                Hitting the **Head (H)** instantly destroys the entire plane! All remaining hidden body cells of that plane are instantly revealed to all players.
+                            </li>
+                            <li>
+                                <strong>Elimination:</strong> 
+                                When both planes of a player are destroyed, they are eliminated. The last player standing wins.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Rule Card 3: Game Modes -->
+                    <div class="rule-card full-width">
+                        <h3 class="font-handwritten text-accent">3. Dynamic Shooting Modes</h3>
+                        <div class="modes-comparison">
+                            <div class="mode-item">
+                                <h4>Targeted Mode (Single Opponent)</h4>
+                                <p>Select a specific active opponent and target one cell on their grid. Ideal for focused tactical takedowns.</p>
+                            </div>
+                            <div class="divider"></div>
+                            <div class="mode-item">
+                                <h4>Universal Mode (Radar Sweep)</h4>
+                                <p>Choose a coordinate `(x, y)`. The shot fires at all active opponents simultaneously, revealing tiles on multiple grids at once!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <div class="badge font-handwritten">Key Features</div>
+                    <h2>Engineered for High-Stakes Gameplay</h2>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <!-- Real-time icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3>Real-time Multiplayer</h3>
+                        <p>Powered by a robust Node.js and Socket.IO server running a low-latency, in-memory game loop. No lagging, just instant ink hits.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <!-- Shield Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <h3>Anti-Cheat System</h3>
+                        <p>Complete backend authority. Opponent plane coordinates are kept hidden on the server, masking coordinates until cells are actually hit or destroyed.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <!-- Leaderboard Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <h3>Social & Leaderboards</h3>
+                        <p>Sign in securely with Google Auth powered by Supabase. Track your match history, analyze stats, and rise up the global leaderboard.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo-area">
+                    <img src="icon.png" alt="InkPlanes Logo" class="logo-img">
+                    <span class="logo-text font-handwritten">InkPlanes</span>
+                </a>
+                <p>The multiplayer paper-and-ink airplane tactical game.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Legal & Files</h4>
+                <ul>
+                    <li><a href="app-ads.txt" target="_blank">app-ads.txt (AdMob)</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 InkPlanes Game. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
